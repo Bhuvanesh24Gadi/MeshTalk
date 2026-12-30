@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MeshTalk — Distributed Client-Server Chat Platform</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">MT</span>
+        <span>MeshTalk</span>
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html" class="active">Home</a>
+        <a href="chat.html" class="">Live Chat</a>
+        <a href="cluster.html" class="">Cluster Monitor</a>
+        <a href="architecture.html" class="">Architecture Lab</a>
+        <a href="settings.html" class="">Settings & Docs</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="cluster.html" class="status-pill" id="globalClusterStatus" title="View live cluster health">
+          <span class="status-dot"></span><span>3/3 Nodes • Ready</span>
+        </a>
+        <button type="button" class="theme-toggle-btn" id="themeToggle" aria-label="Toggle theme">🌙 <span>Dark</span></button>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div>
+        <span class="section-eyebrow">Client-Server Distributed Systems</span>
+        <h1>Design &amp; Run a <span class="hero-gradient-text">Distributed Chat Application</span> in Real Time</h1>
+        <p>
+          <strong>MeshTalk</strong> is a full-stack distributed chat platform built on a multi-node
+          <strong>Client-Server Architecture</strong>. Chat live across regional server nodes, inspect
+          Lamport logical clocks and Pub/Sub message fan-out, inject node failures to watch automatic
+          failover, and master the protocol layer interactively.
+        </p>
+        <div class="hero-actions">
+          <a href="chat.html" class="btn btn-primary">💬 Launch Live Chat</a>
+          <a href="cluster.html" class="btn btn-secondary">🛰️ Open Cluster Monitor</a>
+          <a href="architecture.html" class="btn btn-secondary">📐 Architecture Lab</a>
+          <button type="button" class="btn btn-ghost" id="openFeedbackBtn">✉️ Send Feedback</button>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+          <span class="badge badge-blue">RFC 6455 WebSockets</span>
+          <span class="badge badge-green">3 Regional Server Nodes</span>
+          <span class="badge badge-purple">Lamport Causal Clocks</span>
+          <span class="badge badge-amber">Auto-Failover &amp; Chaos Lab</span>
+        </div>
+      </div>
+
+      <div class="hero-visual-frame">
+        <img src="assets/images/hero-architecture.svg" alt="Distributed Client-Server Chat Architecture showing Clients, Load Balancer, Regional Chat Server Nodes, Pub/Sub Broker, and Replicated Database" />
+      </div>
+    </section>
+
+    <!-- Live Cluster Telemetry Strip -->
+    <section class="stats-strip" aria-label="Live cluster metrics">
+      <div class="stat-card">
+        <span class="stat-label">Healthy Server Nodes</span>
+        <span class="stat-value" id="homeHealthyNodes">3 / 3</span>
+        <span class="stat-sub" id="homeModeLabel">Multi-Node Mesh Active</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Messages Routed</span>
+        <span class="stat-value" id="homeTotalMsgs">5</span>
+        <span class="stat-sub">Synced via Pub/Sub Broker</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Global Lamport Clock</span>
+        <span class="stat-value" id="homeLamport">L = 5</span>
+        <span class="stat-sub">Causal event ordering</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Avg Regional Latency</span>
+        <span class="stat-value" id="homeLatency">21.3 ms</span>
+        <span class="stat-sub" id="homeAlgoLabel">Policy: round_robin</span>
+      </div>
+    </section>
+
+    <!-- Platform Uses Section with Custom Illustrations -->
+    <section class="section" id="uses">
+      <div class="section-header">
+        <span class="section-eyebrow">Platform Capabilities &amp; Uses</span>
+        <h2 class="section-title">What You Can Build, Test &amp; Learn on MeshTalk</h2>
+        <p class="section-subtitle">
+          Engineered for software designers, students, and systems engineers to experience how production
+          distributed chat systems scale horizontally and survive server crashes.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <article class="card card-hover usecase-card">
+          <div class="usecase-img-wrap">
+            <img src="assets/images/usecase-team-chat.svg" alt="Multi-region real-time messaging interface illustration" />
+          </div>
+          <div class="usecase-body">
+            <h3>1. Multi-Region Real-Time Team Messaging</h3>
+            <p>
+              Create channels and direct messages, reply in threads, pin announcements, share code snippets
+              and files, react with emojis, and watch every message carry its origin server node and Lamport clock.
+            </p>
+            <div><a href="chat.html" class="btn btn-secondary btn-sm">Open Live Chat →</a></div>
+          </div>
+        </article>
+
+        <article class="card card-hover usecase-card">
+          <div class="usecase-img-wrap">
+            <img src="assets/images/usecase-failover.svg" alt="Fault tolerance and automatic server node failover diagram" />
+          </div>
+          <div class="usecase-body">
+            <h3>2. Fault Tolerance &amp; Zero-Downtime Failover</h3>
+            <p>
+              Simulate server outages, network partitions (CAP theorem split-brain), artificial latency, and
+              packet loss. Observe connected clients seamlessly migrate to healthy regional nodes with At-Least-Once retries.
+            </p>
+            <div><a href="cluster.html" class="btn btn-secondary btn-sm">Test Failover in Monitor →</a></div>
+          </div>
+        </article>
+
+        <article class="card card-hover usecase-card">
+          <div class="usecase-img-wrap">
+            <img src="assets/images/usecase-global-scale.svg" alt="Consistent hash load balancing and global latency bars" />
+          </div>
+          <div class="usecase-body">
+            <h3>3. Horizontal Scaling &amp; Load Balancing</h3>
+            <p>
+              Switch live between Round Robin, Least Connections, and Consistent Hashing at the API Gateway.
+              Fire synthetic stress-test bursts and monitor real-time CPU load, throughput, and routing balance.
+            </p>
+            <div><a href="cluster.html#chaos" class="btn btn-secondary btn-sm">Run Load Balancer Lab →</a></div>
+          </div>
+        </article>
+
+        <article class="card card-hover usecase-card">
+          <div class="usecase-img-wrap">
+            <img src="assets/images/usecase-education.svg" alt="JSON packet wire protocol inspector illustration" />
+          </div>
+          <div class="usecase-body">
+            <h3>4. Wire-Protocol Inspection &amp; System Design Study</h3>
+            <p>
+              Step through the complete client-server message lifecycle, construct custom JSON wire packets,
+              compare WebSockets vs Long-Polling, and test your knowledge with the built-in architecture quiz.
+            </p>
+            <div><a href="architecture.html" class="btn btn-secondary btn-sm">Explore Architecture Lab →</a></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Interactive Architecture Walkthrough -->
+    <section class="section" id="walkthrough">
+      <div class="section-header">
+        <span class="section-eyebrow">Interactive Lifecycle</span>
+        <h2 class="section-title">How a Distributed Chat Message Travels End-to-End</h2>
+        <p class="section-subtitle">Click each stage below to inspect the responsibilities, guarantees, and sample payload.</p>
+      </div>
+
+      <div class="stepper-layout">
+        <div class="step-list" id="walkthroughSteps">
+          <button type="button" class="step-btn active" data-step="0">
+            <span class="step-num">1</span>
+            <div>
+              <strong>Client Handshake &amp; Gateway Routing</strong>
+              <div style="font-size:0.82rem;color:var(--text-secondary);">TLS WebSocket upgrade + Load Balancer node selection</div>
+            </div>
+          </button>
+          <button type="button" class="step-btn" data-step="1">
+            <span class="step-num">2</span>
+            <div>
+              <strong>Regional Chat Server Ingestion</strong>
+              <div style="font-size:0.82rem;color:var(--text-secondary);">Session auth, validation &amp; Lamport clock stamping</div>
+            </div>
+          </button>
+          <button type="button" class="step-btn" data-step="2">
+            <span class="step-num">3</span>
+            <div>
+              <strong>Pub/Sub Message Broker Fan-Out</strong>
+              <div style="font-size:0.82rem;color:var(--text-secondary);">Cross-node topic routing to all subscribed server nodes</div>
+            </div>
+          </button>
+          <button type="button" class="step-btn" data-step="3">
+            <span class="step-num">4</span>
+            <div>
+              <strong>Durable Replicated Persistence</strong>
+              <div style="font-size:0.82rem;color:var(--text-secondary);">Quorum write to SQLite store for crash recovery &amp; history</div>
+            </div>
+          </button>
+          <button type="button" class="step-btn" data-step="4">
+            <span class="step-num">5</span>
+            <div>
+              <strong>Real-Time Client Push &amp; ACK</strong>
+              <div style="font-size:0.82rem;color:var(--text-secondary);">Sub-25ms push to connected peers + delivery confirmation</div>
+            </div>
+          </button>
+        </div>
+
+        <div class="card" id="walkthroughDetailCard">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.75rem;">
+            <span class="badge badge-blue" id="wtBadge">Stage 1 of 5</span>
+            <div style="display:flex;gap:0.4rem;">
+              <button type="button" class="btn btn-secondary btn-sm" id="wtPrevBtn">← Prev</button>
+              <button type="button" class="btn btn-primary btn-sm" id="wtNextBtn">Next →</button>
+            </div>
+          </div>
+          <h3 id="wtTitle" style="margin:0 0 0.5rem;">Client Handshake &amp; Gateway Routing</h3>
+          <p id="wtDesc" style="color:var(--text-secondary);margin:0 0 1rem;"></p>
+          <pre class="code-pre" id="wtCode"></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Accordion -->
+    <section class="section" id="faq">
+      <div class="section-header">
+        <span class="section-eyebrow">Common Questions</span>
+        <h2 class="section-title">Distributed Client-Server Architecture FAQ</h2>
+      </div>
+
+      <div class="faq-list" id="faqList">
+        <div class="faq-item open">
+          <button type="button" class="faq-trigger">
+            <span>Why use a distributed client-server architecture instead of a single chat server?</span>
+            <span>▾</span>
+          </button>
+          <div class="faq-answer">
+            A single server hits memory, file-descriptor, and bandwidth limits quickly and acts as a Single Point of Failure (SPOF). Distributing stateful WebSocket connections across multiple regional server nodes behind a Load Balancer and Pub/Sub Broker enables horizontal scaling, lower regional latency, and automatic failover.
+          </div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-trigger">
+            <span>How do two users connected to different server nodes chat in real time?</span>
+            <span>▾</span>
+          </button>
+          <div class="faq-answer">
+            When User A on <code>node-us-east</code> sends a message, that node publishes it to the central Pub/Sub Message Broker. All other healthy nodes (such as <code>node-ap-south</code> where User B is connected) subscribe to the room topic, receive the broadcast within milliseconds, and push it over User B's open WebSocket.
+          </div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-trigger">
+            <span>Why does MeshTalk attach a Lamport Clock (L=n) to every message?</span>
+            <span>▾</span>
+          </button>
+          <div class="faq-answer">
+            Physical system clocks on separate servers drift slightly even with NTP. Lamport logical clocks enforce causal ordering across distributed nodes: if message B is a reply to message A, <code>L(B) &gt; L(A)</code> is guaranteed regardless of physical clock skew.
+          </div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-trigger">
+            <span>Does this platform work both with the Python backend and standalone in a browser?</span>
+            <span>▾</span>
+          </button>
+          <div class="faq-answer">
+            Yes! Run <code>python3 run.py</code> for the full Python asyncio HTTP + RFC 6455 WebSocket + SQLite distributed cluster backend. If you open <code>frontend/index.html</code> directly without Python, MeshTalk automatically engages its built-in Local Distributed Engine with live cross-tab <code>BroadcastChannel</code> synchronization.
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Feedback Modal -->
+  <div class="modal-backdrop" id="feedbackModal" role="dialog" aria-modal="true" aria-labelledby="feedbackModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="feedbackModalTitle">Send Platform Feedback</h3>
+        <button type="button" class="btn-icon" id="closeFeedbackBtn" aria-label="Close modal">✕</button>
+      </div>
+      <form id="feedbackForm" style="display:flex;flex-direction:column;gap:0.85rem;">
+        <div>
+          <label for="fbName" style="display:block;font-size:0.84rem;font-weight:600;margin-bottom:0.3rem;">Your Name</label>
+          <input type="text" id="fbName" class="input-field" placeholder="e.g. Alex Rivera" required />
+        </div>
+        <div>
+          <label for="fbEmail" style="display:block;font-size:0.84rem;font-weight:600;margin-bottom:0.3rem;">Email Address</label>
+          <input type="email" id="fbEmail" class="input-field" placeholder="alex@example.com" required />
+        </div>
+        <div>
+          <label for="fbMessage" style="display:block;font-size:0.84rem;font-weight:600;margin-bottom:0.3rem;">Message or Feature Request</label>
+          <textarea id="fbMessage" class="textarea-field" rows="3" placeholder="Share thoughts on the distributed architecture..." required></textarea>
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:0.5rem;">
+          <button type="button" class="btn btn-secondary" id="cancelFeedbackBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary">Submit Feedback</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div>
+        <strong>MeshTalk</strong> — Distributed Client-Server Chat Platform &amp; Architecture Lab.
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="chat.html">Live Chat</a>
+        <a href="cluster.html">Cluster Monitor</a>
+        <a href="architecture.html">Architecture Lab</a>
+        <a href="settings.html">Settings &amp; Docs</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/theme.js"></script>
+  <script src="js/cluster-engine.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>

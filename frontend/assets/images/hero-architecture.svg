@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 480" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="880" y2="480" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#eff6ff"/>
+      <stop offset="50%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#eef2ff"/>
+    </linearGradient>
+    <linearGradient id="blueGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2563eb"/>
+      <stop offset="100%" stop-color="#4f46e5"/>
+    </linearGradient>
+    <linearGradient id="emeraldGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#059669"/>
+      <stop offset="100%" stop-color="#0d9488"/>
+    </linearGradient>
+    <linearGradient id="violetGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#7c3aed"/>
+      <stop offset="100%" stop-color="#6366f1"/>
+    </linearGradient>
+    <filter id="cardShadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrowViolet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arrowEmerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+  </defs>
+  <rect width="880" height="480" rx="22" fill="url(#bgGrad)" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="28" y="24" width="275" height="32" rx="16" fill="#dbeafe"/>
+  <circle cx="48" cy="40" r="5" fill="#2563eb"/>
+  <text x="62" y="45" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#1e40af">DISTRIBUTED CLIENT-SERVER TOPOLOGY</text>
+  <text x="95" y="90" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="700" fill="#64748b" letter-spacing="0.8">CLIENTS</text>
+  <g filter="url(#cardShadow)">
+    <rect x="28" y="106" width="134" height="72" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+    <circle cx="52" cy="134" r="12" fill="#dbeafe"/>
+    <text x="52" y="138" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#2563eb">A</text>
+    <text x="72" y="132" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">Web Client</text>
+    <text x="72" y="149" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#64748b">WS + Lamport</text>
+    <rect x="40" y="160" width="96" height="6" rx="3" fill="#eff6ff"/>
+    <rect x="40" y="160" width="64" height="6" rx="3" fill="#3b82f6"/>
+    <rect x="28" y="204" width="134" height="72" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+    <circle cx="52" cy="232" r="12" fill="#d1fae5"/>
+    <text x="52" y="236" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#059669">R</text>
+    <text x="72" y="230" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">Mobile App</text>
+    <text x="72" y="247" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#64748b">TLS 1.3 Socket</text>
+    <rect x="40" y="258" width="96" height="6" rx="3" fill="#ecfdf5"/>
+    <rect x="40" y="258" width="76" height="6" rx="3" fill="#10b981"/>
+    <rect x="28" y="302" width="134" height="72" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+    <circle cx="52" cy="330" r="12" fill="#ede9fe"/>
+    <text x="52" y="334" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#7c3aed">P</text>
+    <text x="72" y="328" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">Desktop CLI</text>
+    <text x="72" y="345" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#64748b">Auto-Failover</text>
+    <rect x="40" y="356" width="96" height="6" rx="3" fill="#f5f3ff"/>
+    <rect x="40" y="356" width="54" height="6" rx="3" fill="#8b5cf6"/>
+  </g>
+  <text x="295" y="90" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="700" fill="#64748b" letter-spacing="0.8">API GATEWAY</text>
+  <g filter="url(#cardShadow)">
+    <rect x="228" y="160" width="134" height="160" rx="18" fill="url(#blueGrad)"/>
+    <rect x="242" y="176" width="106" height="24" rx="12" fill="rgba(255,255,255,0.18)"/>
+    <text x="295" y="192" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="700" fill="#ffffff">L7 ROUTER</text>
+    <text x="295" y="232" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" font-weight="800" fill="#ffffff">Load</text>
+    <text x="295" y="252" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" font-weight="800" fill="#ffffff">Balancer</text>
+    <text x="295" y="280" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#dbeafe">Round Robin</text>
+    <text x="295" y="296" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#dbeafe">Consistent Hash</text>
+  </g>
+  <text x="515" y="90" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="700" fill="#64748b" letter-spacing="0.8">CHAT SERVER NODES</text>
+  <g filter="url(#cardShadow)">
+    <rect x="434" y="102" width="162" height="78" rx="14" fill="#ffffff" stroke="#93c5fd" stroke-width="1.8"/>
+    <circle cx="454" cy="126" r="6" fill="#10b981"/>
+    <text x="468" y="130" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#0f172a">node-us-east</text>
+    <text x="450" y="149" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#64748b">US-East (Virginia) • 18ms</text>
+    <rect x="450" y="159" width="130" height="8" rx="4" fill="#f1f5f9"/>
+    <rect x="450" y="159" width="84" height="8" rx="4" fill="#2563eb"/>
+    <rect x="434" y="201" width="162" height="78" rx="14" fill="#ffffff" stroke="#93c5fd" stroke-width="1.8"/>
+    <circle cx="454" cy="225" r="6" fill="#10b981"/>
+    <text x="468" y="229" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#0f172a">node-eu-west</text>
+    <text x="450" y="248" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#64748b">EU-West (Frankfurt) • 34ms</text>
+    <rect x="450" y="258" width="130" height="8" rx="4" fill="#f1f5f9"/>
+    <rect x="450" y="258" width="62" height="8" rx="4" fill="#059669"/>
+    <rect x="434" y="300" width="162" height="78" rx="14" fill="#ffffff" stroke="#93c5fd" stroke-width="1.8"/>
+    <circle cx="454" cy="324" r="6" fill="#10b981"/>
+    <text x="468" y="328" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#0f172a">node-ap-south</text>
+    <text x="450" y="347" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10.5" fill="#64748b">AP-South (Bengaluru) • 12ms</text>
+    <rect x="450" y="357" width="130" height="8" rx="4" fill="#f1f5f9"/>
+    <rect x="450" y="357" width="96" height="8" rx="4" fill="#7c3aed"/>
+  </g>
+  <text x="752" y="90" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="700" fill="#64748b" letter-spacing="0.8">SYNC &amp; STORAGE</text>
+  <g filter="url(#cardShadow)">
+    <rect x="668" y="118" width="170" height="110" rx="16" fill="url(#violetGrad)"/>
+    <text x="753" y="148" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="800" fill="#ffffff">Pub/Sub Broker</text>
+    <text x="753" y="168" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11" fill="#ede9fe">Cross-Node Fan-Out</text>
+    <rect x="688" y="184" width="130" height="26" rx="8" fill="rgba(255,255,255,0.18)"/>
+    <text x="753" y="201" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="11" fill="#ffffff">Lamport Clock Sync</text>
+    <rect x="668" y="256" width="170" height="110" rx="16" fill="url(#emeraldGrad)"/>
+    <text x="753" y="286" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="800" fill="#ffffff">Replicated DB</text>
+    <text x="753" y="306" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11" fill="#d1fae5">SQLite / Quorum Store</text>
+    <rect x="688" y="322" width="130" height="26" rx="8" fill="rgba(255,255,255,0.18)"/>
+    <text x="753" y="339" text-anchor="middle" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="11" fill="#ffffff">Durable Chat Logs</text>
+  </g>
+  <path d="M 162 142 C 195 142, 195 210, 224 210" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arrowBlue)"/>
+  <path d="M 162 240 L 224 240" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arrowBlue)"/>
+  <path d="M 162 338 C 195 338, 195 270, 224 270" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arrowBlue)"/>
+  <path d="M 362 210 C 395 210, 395 141, 430 141" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arrowBlue)"/>
+  <path d="M 362 240 L 430 240" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arrowBlue)"/>
+  <path d="M 362 270 C 395 270, 395 339, 430 339" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arrowBlue)"/>
+  <path d="M 596 141 C 632 141, 632 160, 664 160" stroke="#7c3aed" stroke-width="2.2" marker-end="url(#arrowViolet)"/>
+  <path d="M 596 240 C 630 240, 630 185, 664 185" stroke="#7c3aed" stroke-width="2.2" marker-end="url(#arrowViolet)"/>
+  <path d="M 596 339 C 632 339, 632 205, 664 205" stroke="#7c3aed" stroke-width="2.2" marker-end="url(#arrowViolet)"/>
+  <path d="M 753 228 L 753 252" stroke="#059669" stroke-width="2.5" marker-end="url(#arrowEmerald)"/>
+  <rect x="28" y="408" width="824" height="46" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <circle cx="52" cy="431" r="5" fill="#10b981"/>
+  <text x="66" y="435" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12" font-weight="600" fill="#334155">WebSocket RFC 6455</text>
+  <circle cx="222" cy="431" r="5" fill="#2563eb"/>
+  <text x="236" y="435" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12" font-weight="600" fill="#334155">At-Least-Once Delivery</text>
+  <circle cx="406" cy="431" r="5" fill="#7c3aed"/>
+  <text x="420" y="435" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12" font-weight="600" fill="#334155">Lamport Causal Clocks</text>
+  <circle cx="588" cy="431" r="5" fill="#f59e0b"/>
+  <text x="602" y="435" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12" font-weight="600" fill="#334155">Zero-Downtime Auto-Failover</text>
+</svg>

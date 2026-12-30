@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 240" fill="none">
+  <rect width="420" height="240" rx="16" fill="#fef2f2"/>
+  <rect x="24" y="24" width="372" height="192" rx="14" fill="#ffffff" stroke="#fecaca" stroke-width="1.5"/>
+  <rect x="48" y="48" width="120" height="58" rx="12" fill="#fef2f2" stroke="#ef4444" stroke-width="2" stroke-dasharray="5 3"/>
+  <circle cx="68" cy="70" r="6" fill="#ef4444"/>
+  <text x="80" y="74" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="700" fill="#991b1b">Node-1 DOWN</text>
+  <text x="62" y="92" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10" fill="#b91c1c">Heartbeat Missed</text>
+  <rect x="248" y="44" width="126" height="58" rx="12" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+  <circle cx="268" cy="66" r="6" fill="#10b981"/>
+  <text x="280" y="70" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="700" fill="#065f46">Node-2 ACTIVE</text>
+  <text x="262" y="88" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10" fill="#047857">Clients Migrated ✓</text>
+  <rect x="248" y="132" width="126" height="58" rx="12" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+  <circle cx="268" cy="154" r="6" fill="#10b981"/>
+  <text x="280" y="158" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="700" fill="#065f46">Node-3 ACTIVE</text>
+  <text x="262" y="176" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10" fill="#047857">State Replicated ✓</text>
+  <path d="M 168 77 C 205 77, 210 73, 244 73" stroke="#10b981" stroke-width="2.5"/>
+  <path d="M 168 88 C 205 110, 210 156, 244 156" stroke="#10b981" stroke-width="2.5"/>
+  <rect x="48" y="142" width="144" height="44" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="120" y="162" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#0f172a">0% Message Loss</text>
+  <text x="120" y="177" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="9.5" fill="#64748b">Automatic Session Rerouting</text>
+</svg>

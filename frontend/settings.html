@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Settings &amp; Documentation — MeshTalk</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">MT</span>
+        <span>MeshTalk</span>
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html" class="">Home</a>
+        <a href="chat.html" class="">Live Chat</a>
+        <a href="cluster.html" class="">Cluster Monitor</a>
+        <a href="architecture.html" class="">Architecture Lab</a>
+        <a href="settings.html" class="active">Settings & Docs</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="cluster.html" class="status-pill" id="globalClusterStatus" title="View live cluster health">
+          <span class="status-dot"></span><span>3/3 Nodes • Ready</span>
+        </a>
+        <button type="button" class="theme-toggle-btn" id="themeToggle" aria-label="Toggle theme">🌙 <span>Dark</span></button>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div style="margin-bottom:1.75rem;">
+      <span class="section-eyebrow">Configuration &amp; Developer Guide</span>
+      <h1 class="section-title">Settings, Cluster Connection &amp; Documentation</h1>
+      <p class="section-subtitle">Customize your client identity, interface preferences, backend cluster endpoint, and review the full REST/WebSocket reference.</p>
+    </div>
+
+    <div class="grid-2" style="margin-bottom:1.5rem;">
+      <!-- Profile Form -->
+      <section class="card">
+        <h2 style="font-size:1.15rem;margin:0 0 1rem;">Client Identity &amp; Profile</h2>
+        <form id="profileForm" style="display:flex;flex-direction:column;gap:0.85rem;">
+          <div>
+            <label for="profUsername" style="display:block;font-size:0.82rem;font-weight:700;margin-bottom:0.25rem;">Display Name</label>
+            <input type="text" id="profUsername" class="input-field" required maxlength="32" />
+          </div>
+          <div>
+            <label for="profRole" style="display:block;font-size:0.82rem;font-weight:700;margin-bottom:0.25rem;">Engineering Role</label>
+            <input type="text" id="profRole" class="input-field" />
+          </div>
+          <div>
+            <label for="profStatus" style="display:block;font-size:0.82rem;font-weight:700;margin-bottom:0.25rem;">Presence Status</label>
+            <select id="profStatus" class="select-field">
+              <option value="online">🟢 Online</option>
+              <option value="away">🟡 Away</option>
+              <option value="busy">🔴 Busy</option>
+            </select>
+          </div>
+          <div>
+            <label for="profNode" style="display:block;font-size:0.82rem;font-weight:700;margin-bottom:0.25rem;">Preferred Server Node</label>
+            <select id="profNode" class="select-field">
+              <option value="auto">Auto (Load Balancer Decides)</option>
+              <option value="node-us-east">node-us-east (US-East)</option>
+              <option value="node-eu-west">node-eu-west (EU-West)</option>
+              <option value="node-ap-south">node-ap-south (AP-South)</option>
+            </select>
+          </div>
+          <div>
+            <span style="display:block;font-size:0.82rem;font-weight:700;margin-bottom:0.35rem;">Avatar Color</span>
+            <div id="colorSwatches" style="display:flex;gap:0.5rem;"></div>
+          </div>
+          <div>
+            <button type="submit" class="btn btn-primary">Save Client Profile</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Appearance & Preferences -->
+      <section class="card">
+        <h2 style="font-size:1.15rem;margin:0 0 1rem;">Appearance &amp; UX Preferences</h2>
+        <form id="prefsForm" style="display:flex;flex-direction:column;gap:0.9rem;">
+          <div>
+            <label for="prefThemeSelect" style="display:block;font-size:0.82rem;font-weight:700;margin-bottom:0.25rem;">Color Theme (Light Default)</label>
+            <select id="prefThemeSelect" class="select-field">
+              <option value="light">☀️ Light Mode (Default)</option>
+              <option value="dark">🌙 Dark Mode</option>
+            </select>
+          </div>
+          <div>
+            <label for="prefDensity" style="display:block;font-size:0.82rem;font-weight:700;margin-bottom:0.25rem;">Chat Message Density</label>
+            <select id="prefDensity" class="select-field">
+              <option value="comfortable">Comfortable</option>
+              <option value="compact">Compact</option>
+            </select>
+          </div>
+          <label style="display:flex;align-items:center;gap:0.6rem;font-size:0.9rem;cursor:pointer;">
+            <input type="checkbox" id="prefSound" />
+            <span>Play subtle chime on incoming distributed messages</span>
+          </label>
+          <label style="display:flex;align-items:center;gap:0.6rem;font-size:0.9rem;cursor:pointer;">
+            <input type="checkbox" id="prefBadges" />
+            <span>Show Origin Server Node &amp; Lamport Clock badges in chat</span>
+          </label>
+          <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
+            <button type="submit" class="btn btn-primary">Save Preferences</button>
+            <button type="button" class="btn btn-secondary" id="testSoundBtn">🔔 Test Notification Chime</button>
+          </div>
+        </form>
+      </section>
+    </div>
+
+    <!-- Backend Connection & Data Management -->
+    <section class="card" style="margin-bottom:1.5rem;">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.75rem;margin-bottom:1rem;">
+        <div>
+          <h2 style="font-size:1.15rem;margin:0;">Backend Cluster Connection &amp; Data Controls</h2>
+          <div style="font-size:0.84rem;color:var(--text-secondary);" id="connModeDesc">Checking connection mode...</div>
+        </div>
+        <span class="badge badge-blue" id="connModeBadge">Detecting...</span>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr auto;gap:0.65rem;align-items:end;margin-bottom:1rem;">
+        <div>
+          <label for="apiBaseInput" style="display:block;font-size:0.82rem;font-weight:700;margin-bottom:0.25rem;">Python Cluster API URL (optional override)</label>
+          <input type="url" id="apiBaseInput" class="input-field" placeholder="http://127.0.0.1:8080" />
+        </div>
+        <button type="button" class="btn btn-secondary" id="testConnBtn">🔌 Test Connection</button>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:0.6rem;">
+        <button type="button" class="btn btn-secondary" id="exportSnapshotBtn">⬇️ Export Full Cluster Snapshot (JSON)</button>
+        <button type="button" class="btn btn-danger" id="openResetModalBtn">🗑️ Reset All Demo Data</button>
+      </div>
+    </section>
+
+    <!-- Developer Setup & API Reference -->
+    <section class="card">
+      <h2 style="font-size:1.15rem;margin:0 0 0.85rem;">Quickstart &amp; API Reference</h2>
+      <p style="font-size:0.9rem;color:var(--text-secondary);margin-top:0;">
+        MeshTalk runs out-of-the-box with <strong>Python 3.8+ standard library</strong> (no <code>pip install</code> needed) and automatically serves both the Web UI, REST API, and live RFC 6455 WebSocket cluster.
+      </p>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.4rem;">
+        <strong style="font-size:0.85rem;">Launch Distributed Cluster Command</strong>
+        <button type="button" class="btn btn-secondary btn-sm" id="copyRunCmdBtn">📋 Copy Commands</button>
+      </div>
+      <pre class="code-pre" id="runCmdBlock" style="margin-bottom:1.25rem;"># 1. Start the Python Multi-Node Distributed Chat Server (Zero Dependencies)
+python3 run.py --host 127.0.0.1 --port 8080
+
+# 2. Run Automated Unit &amp; Failover Tests
+python3 -m unittest discover -s tests -v</pre>
+
+      <strong style="font-size:0.88rem;display:block;margin-bottom:0.5rem;">REST &amp; WebSocket Endpoints</strong>
+      <div style="overflow-x:auto;">
+        <table style="width:100%;border-collapse:collapse;font-size:0.86rem;">
+          <thead>
+            <tr style="border-bottom:2px solid var(--border);text-align:left;">
+              <th style="padding:0.55rem;">Endpoint</th>
+              <th style="padding:0.55rem;">Protocol / Method</th>
+              <th style="padding:0.55rem;">Purpose</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-bottom:1px solid var(--border);"><td style="padding:0.55rem;"><code>/ws</code></td><td style="padding:0.55rem;">WebSocket (RFC 6455)</td><td style="padding:0.55rem;">Full-duplex real-time messaging, presence, typing &amp; failover notifications</td></tr>
+            <tr style="border-bottom:1px solid var(--border);"><td style="padding:0.55rem;"><code>/api/bootstrap</code></td><td style="padding:0.55rem;">GET</td><td style="padding:0.55rem;">Returns cluster topology, all rooms, messages, and Lamport clock state</td></tr>
+            <tr style="border-bottom:1px solid var(--border);"><td style="padding:0.55rem;"><code>/api/messages</code></td><td style="padding:0.55rem;">GET / POST</td><td style="padding:0.55rem;">Fetch room transcripts or publish message through Load Balancer + Broker</td></tr>
+            <tr style="border-bottom:1px solid var(--border);"><td style="padding:0.55rem;"><code>/api/nodes/&lt;id&gt;/toggle</code></td><td style="padding:0.55rem;">POST</td><td style="padding:0.55rem;">Crash or restore a regional Chat Server Node and trigger automatic failover</td></tr>
+            <tr style="border-bottom:1px solid var(--border);"><td style="padding:0.55rem;"><code>/api/cluster/algorithm</code></td><td style="padding:0.55rem;">POST</td><td style="padding:0.55rem;">Switch Load Balancer policy (round_robin, least_connections, consistent_hash)</td></tr>
+            <tr><td style="padding:0.55rem;"><code>/api/cluster/stress-test</code></td><td style="padding:0.55rem;">POST</td><td style="padding:0.55rem;">Generate concurrent multi-node synthetic message traffic burst</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- Reset Confirmation Modal -->
+  <div class="modal-backdrop" id="resetModal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Reset All Demo Data?</h3>
+        <button type="button" class="btn-icon" id="closeResetModalBtn">✕</button>
+      </div>
+      <p style="font-size:0.9rem;color:var(--text-secondary);margin-top:0;">
+        This will restore the default channels, initial seed messages, clean cluster logs, and bring all 3 regional server nodes back online.
+      </p>
+      <div style="display:flex;justify-content:flex-end;gap:0.5rem;">
+        <button type="button" class="btn btn-secondary" id="cancelResetBtn">Cancel</button>
+        <button type="button" class="btn btn-danger" id="confirmResetBtn">Yes, Reset Everything</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div>
+        <strong>MeshTalk</strong> — Distributed Client-Server Chat Platform &amp; Architecture Lab.
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="chat.html">Live Chat</a>
+        <a href="cluster.html">Cluster Monitor</a>
+        <a href="architecture.html">Architecture Lab</a>
+        <a href="settings.html">Settings &amp; Docs</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/theme.js"></script>
+  <script src="js/cluster-engine.js"></script>
+  <script src="js/settings.js"></script>
+</body>
+</html>

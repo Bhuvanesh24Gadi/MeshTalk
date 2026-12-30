@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cluster Monitor &amp; Failover Lab — MeshTalk</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">MT</span>
+        <span>MeshTalk</span>
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html" class="">Home</a>
+        <a href="chat.html" class="">Live Chat</a>
+        <a href="cluster.html" class="active">Cluster Monitor</a>
+        <a href="architecture.html" class="">Architecture Lab</a>
+        <a href="settings.html" class="">Settings & Docs</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="cluster.html" class="status-pill" id="globalClusterStatus" title="View live cluster health">
+          <span class="status-dot"></span><span>3/3 Nodes • Ready</span>
+        </a>
+        <button type="button" class="theme-toggle-btn" id="themeToggle" aria-label="Toggle theme">🌙 <span>Dark</span></button>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:1rem;margin-bottom:1.5rem;">
+      <div>
+        <span class="section-eyebrow">Real-Time Observability &amp; Chaos Lab</span>
+        <h1 class="section-title" style="margin-bottom:0.35rem;">Distributed Cluster Control Room</h1>
+        <p class="section-subtitle">Monitor live Client-Server routing, switch Load Balancer policies, inject node failures, and watch packets traverse the cluster.</p>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
+        <button type="button" class="btn btn-secondary" id="sendPingPacketBtn">📡 Send Test Ping</button>
+        <button type="button" class="btn btn-primary" id="runStressTestBtn">⚡ Fire Stress Test (12 Msgs)</button>
+      </div>
+    </div>
+
+    <!-- Top KPI Metrics -->
+    <section class="stats-strip" style="margin-top:0;margin-bottom:1.5rem;">
+      <div class="stat-card">
+        <span class="stat-label">Cluster Health</span>
+        <span class="stat-value" id="cmHealthy">3 / 3</span>
+        <span class="stat-sub" id="cmPartitionBadge">Mesh Fully Connected</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Total Messages Routed</span>
+        <span class="stat-value" id="cmTotalMsgs">0</span>
+        <span class="stat-sub" id="cmLamport">Lamport Clock L = 0</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Average RTT Latency</span>
+        <span class="stat-value" id="cmLatency">0 ms</span>
+        <span class="stat-sub" id="cmChaosLabel">Injected: +0 ms</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">At-Least-Once Retries</span>
+        <span class="stat-value" id="cmRetries">0</span>
+        <span class="stat-sub" id="cmLossLabel">Packet Loss: 0%</span>
+      </div>
+    </section>
+
+    <!-- Live Topology Canvas -->
+    <section class="card" style="margin-bottom:1.5rem;">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.5rem;margin-bottom:0.85rem;">
+        <div>
+          <h2 style="margin:0;font-size:1.15rem;">Live Client-Server Network Topology</h2>
+          <div style="font-size:0.82rem;color:var(--text-secondary);">Animated packets flow whenever messages are sent in Live Chat or via Stress Tests.</div>
+        </div>
+        <span class="badge badge-blue" id="cmAlgoPill">Load Balancer: round_robin</span>
+      </div>
+      <div class="topology-canvas-wrap">
+        <canvas id="topologyCanvas" width="1100" height="360"></canvas>
+      </div>
+    </section>
+
+    <!-- Regional Server Nodes Grid -->
+    <section style="margin-bottom:1.5rem;">
+      <h2 style="font-size:1.15rem;margin:0 0 0.85rem;">Regional Chat Server Nodes</h2>
+      <div class="grid-3" id="nodeCardsGrid"></div>
+    </section>
+
+    <!-- Chaos Engineering & Load Balancer Panel + Load Chart -->
+    <section class="grid-2" id="chaos" style="margin-bottom:1.5rem;">
+      <div class="card">
+        <h2 style="font-size:1.1rem;margin:0 0 0.85rem;">Load Balancer &amp; Chaos Engineering</h2>
+
+        <div style="margin-bottom:1rem;">
+          <label style="display:block;font-size:0.8rem;font-weight:700;color:var(--text-muted);margin-bottom:0.4rem;">LOAD BALANCER ALGORITHM</label>
+          <div style="display:flex;flex-wrap:wrap;gap:0.45rem;" id="algoButtons">
+            <button type="button" class="btn btn-primary btn-sm algo-btn" data-algo="round_robin">Round Robin</button>
+            <button type="button" class="btn btn-secondary btn-sm algo-btn" data-algo="least_connections">Least Connections</button>
+            <button type="button" class="btn btn-secondary btn-sm algo-btn" data-algo="consistent_hash">Consistent Hashing</button>
+          </div>
+        </div>
+
+        <div style="margin-bottom:0.85rem;">
+          <div style="display:flex;justify-content:space-between;font-size:0.84rem;font-weight:600;margin-bottom:0.25rem;">
+            <label for="latencySlider">Injected Network Latency</label>
+            <span id="latencySliderVal">0 ms</span>
+          </div>
+          <input type="range" id="latencySlider" min="0" max="800" step="25" value="0" style="width:100%;" />
+        </div>
+
+        <div style="margin-bottom:1rem;">
+          <div style="display:flex;justify-content:space-between;font-size:0.84rem;font-weight:600;margin-bottom:0.25rem;">
+            <label for="lossSlider">Simulated Packet Loss (triggers retries)</label>
+            <span id="lossSliderVal">0%</span>
+          </div>
+          <input type="range" id="lossSlider" min="0" max="35" step="5" value="0" style="width:100%;" />
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
+          <button type="button" class="btn btn-primary btn-sm" id="applyChaosBtn">Apply Network Profile</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="resetChaosBtn">Reset to Normal</button>
+          <button type="button" class="btn btn-danger btn-sm" id="togglePartitionBtn">✂️ Inject Split-Brain Partition</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.75rem;">
+          <h2 style="font-size:1.1rem;margin:0;">Messages Handled per Node</h2>
+          <span class="badge badge-purple">Live Distribution</span>
+        </div>
+        <canvas id="loadChartCanvas" width="520" height="230"></canvas>
+      </div>
+    </section>
+
+    <!-- Distributed Event Log Terminal -->
+    <section class="card">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.65rem;margin-bottom:0.85rem;">
+        <h2 style="font-size:1.1rem;margin:0;">Distributed Event &amp; Failover Log</h2>
+        <div style="display:flex;flex-wrap:wrap;gap:0.4rem;align-items:center;">
+          <button type="button" class="btn btn-primary btn-sm log-filter-btn" data-level="ALL">All</button>
+          <button type="button" class="btn btn-secondary btn-sm log-filter-btn" data-level="INFO">INFO</button>
+          <button type="button" class="btn btn-secondary btn-sm log-filter-btn" data-level="WARN">WARN</button>
+          <button type="button" class="btn btn-secondary btn-sm log-filter-btn" data-level="ERROR">ERROR</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="exportLogsBtn">⬇️ Export</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="clearLogsBtn" style="color:var(--danger);">Clear</button>
+        </div>
+      </div>
+      <div class="log-terminal" id="logTerminal"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div>
+        <strong>MeshTalk</strong> — Distributed Client-Server Chat Platform &amp; Architecture Lab.
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="chat.html">Live Chat</a>
+        <a href="cluster.html">Cluster Monitor</a>
+        <a href="architecture.html">Architecture Lab</a>
+        <a href="settings.html">Settings &amp; Docs</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/theme.js"></script>
+  <script src="js/cluster-engine.js"></script>
+  <script src="js/cluster.js"></script>
+</body>
+</html>

@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Architecture Blueprint &amp; Protocol Lab — MeshTalk</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">MT</span>
+        <span>MeshTalk</span>
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html" class="">Home</a>
+        <a href="chat.html" class="">Live Chat</a>
+        <a href="cluster.html" class="">Cluster Monitor</a>
+        <a href="architecture.html" class="active">Architecture Lab</a>
+        <a href="settings.html" class="">Settings & Docs</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="cluster.html" class="status-pill" id="globalClusterStatus" title="View live cluster health">
+          <span class="status-dot"></span><span>3/3 Nodes • Ready</span>
+        </a>
+        <button type="button" class="theme-toggle-btn" id="themeToggle" aria-label="Toggle theme">🌙 <span>Dark</span></button>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div style="margin-bottom:2rem;">
+      <span class="section-eyebrow">Software Design Blueprint</span>
+      <h1 class="section-title">Distributed Client-Server Chat Architecture Lab</h1>
+      <p class="section-subtitle">
+        Explore every layer of the system design, step through the protocol sequence, evaluate CAP &amp; transport
+        trade-offs, craft live JSON wire packets, and test your architecture knowledge.
+      </p>
+    </div>
+
+    <!-- 1. Interactive System Layer Explorer -->
+    <section class="section" style="padding-top:0;">
+      <h2 style="font-size:1.25rem;margin:0 0 1rem;">1. Interactive Component &amp; Layer Explorer</h2>
+      <div class="stepper-layout">
+        <div class="step-list" id="layerList"></div>
+        <div class="card" id="layerDetailCard">
+          <span class="badge badge-blue" id="layerCategory">Layer</span>
+          <h3 id="layerTitle" style="margin:0.5rem 0;">Select a Component</h3>
+          <p id="layerDesc" style="color:var(--text-secondary);margin:0 0 1rem;"></p>
+          <div style="margin-bottom:1rem;">
+            <strong style="font-size:0.86rem;">Key Responsibilities:</strong>
+            <ul id="layerBullets" style="margin:0.4rem 0 0;padding-left:1.2rem;color:var(--text-secondary);font-size:0.9rem;"></ul>
+          </div>
+          <div style="background:var(--bg-subtle);padding:0.85rem;border-radius:var(--radius-sm);font-size:0.86rem;">
+            <strong>Failure Handling Strategy:</strong> <span id="layerFailure"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Interactive Sequence Animator -->
+    <section class="section" style="padding-top:1rem;">
+      <div class="card">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.75rem;margin-bottom:1rem;">
+          <div>
+            <h2 style="font-size:1.2rem;margin:0;">2. Cross-Node Message Sequence Simulator</h2>
+            <div style="font-size:0.84rem;color:var(--text-secondary);">Watch how a message sent by Client A on <code>node-us-east</code> reaches Client B on <code>node-ap-south</code>.</div>
+          </div>
+          <div style="display:flex;gap:0.45rem;">
+            <button type="button" class="btn btn-primary btn-sm" id="seqPlayBtn">▶ Auto Play</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="seqStepBtn">Step Forward →</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="seqResetBtn">↺ Reset</button>
+          </div>
+        </div>
+        <div class="topology-canvas-wrap">
+          <canvas id="seqCanvas" width="1080" height="290"></canvas>
+        </div>
+        <div id="seqCaption" style="margin-top:0.85rem;padding:0.75rem 1rem;border-radius:var(--radius-sm);background:var(--accent-soft);color:var(--accent-text);font-weight:600;font-size:0.9rem;">
+          Click "Step Forward" or "Auto Play" to trace a cross-node distributed chat message.
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Protocol & Consistency Trade-off Calculator + Wire Packet Builder -->
+    <section class="grid-2" style="margin:2rem 0;">
+      <div class="card">
+        <h2 style="font-size:1.15rem;margin:0 0 0.85rem;">3. Protocol &amp; CAP Trade-off Calculator</h2>
+        <div style="display:flex;flex-direction:column;gap:0.85rem;">
+          <div>
+            <label for="calcTransport" style="display:block;font-size:0.82rem;font-weight:700;margin-bottom:0.3rem;">Client-Server Transport Protocol</label>
+            <select id="calcTransport" class="select-field">
+              <option value="websocket">WebSockets over TCP (RFC 6455)</option>
+              <option value="longpoll">HTTP/2 Long-Polling</option>
+              <option value="udp">UDP Datagrams + App-Layer ACK</option>
+            </select>
+          </div>
+          <div>
+            <label for="calcOrdering" style="display:block;font-size:0.82rem;font-weight:700;margin-bottom:0.3rem;">Distributed Message Ordering</label>
+            <select id="calcOrdering" class="select-field">
+              <option value="lamport">Lamport Logical Clocks</option>
+              <option value="vector">Vector Clocks</option>
+              <option value="ntp">Wall Clock (NTP Timestamps)</option>
+            </select>
+          </div>
+          <div>
+            <label for="calcCap" style="display:block;font-size:0.82rem;font-weight:700;margin-bottom:0.3rem;">CAP Theorem Partition Strategy</label>
+            <select id="calcCap" class="select-field">
+              <option value="ap">AP (High Availability + Eventual Sync)</option>
+              <option value="cp">CP (Strict Quorum Consistency)</option>
+            </select>
+          </div>
+          <div id="calcOutput" style="background:var(--bg-subtle);padding:1rem;border-radius:var(--radius-sm);font-size:0.88rem;"></div>
+        </div>
+      </div>
+
+      <!-- Live JSON Packet Builder & Injector -->
+      <div class="card">
+        <h2 style="font-size:1.15rem;margin:0 0 0.85rem;">4. Live Wire-Protocol Packet Builder</h2>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.65rem;margin-bottom:0.75rem;">
+          <div>
+            <label for="pktType" style="display:block;font-size:0.8rem;font-weight:700;margin-bottom:0.25rem;">Packet Type</label>
+            <select id="pktType" class="select-field">
+              <option value="MSG_SEND">MSG_SEND</option>
+              <option value="HEARTBEAT">HEARTBEAT</option>
+              <option value="FAILOVER_ACK">FAILOVER_ACK</option>
+            </select>
+          </div>
+          <div>
+            <label for="pktRoom" style="display:block;font-size:0.8rem;font-weight:700;margin-bottom:0.25rem;">Target Room</label>
+            <select id="pktRoom" class="select-field">
+              <option value="general">#general</option>
+              <option value="architecture">#architecture</option>
+              <option value="distributed-systems">#distributed-systems</option>
+              <option value="incidents">#incidents</option>
+            </select>
+          </div>
+        </div>
+        <div style="margin-bottom:0.75rem;">
+          <label for="pktPayload" style="display:block;font-size:0.8rem;font-weight:700;margin-bottom:0.25rem;">Message Payload</label>
+          <input type="text" id="pktPayload" class="input-field" value="Custom wire packet injected from Architecture Lab!" />
+        </div>
+        <pre class="code-pre" id="pktPreview" style="margin-bottom:0.85rem;"></pre>
+        <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
+          <button type="button" class="btn btn-secondary btn-sm" id="copyPktBtn">📋 Copy JSON</button>
+          <button type="button" class="btn btn-primary btn-sm" id="injectPktBtn">🚀 Inject Live Into Cluster</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Interactive Architecture Knowledge Quiz -->
+    <section class="card" style="margin-top:2rem;">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.75rem;margin-bottom:1rem;">
+        <div>
+          <h2 style="font-size:1.2rem;margin:0;">5. Distributed Client-Server Design Quiz</h2>
+          <div style="font-size:0.84rem;color:var(--text-secondary);">Test your understanding of distributed chat architecture principles.</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:0.65rem;">
+          <span class="badge badge-blue" id="quizScoreBadge">Score: 0 / 5</span>
+          <button type="button" class="btn btn-secondary btn-sm" id="resetQuizBtn">↺ Reset Quiz</button>
+        </div>
+      </div>
+      <div id="quizContainer"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div>
+        <strong>MeshTalk</strong> — Distributed Client-Server Chat Platform &amp; Architecture Lab.
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="chat.html">Live Chat</a>
+        <a href="cluster.html">Cluster Monitor</a>
+        <a href="architecture.html">Architecture Lab</a>
+        <a href="settings.html">Settings &amp; Docs</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/theme.js"></script>
+  <script src="js/cluster-engine.js"></script>
+  <script src="js/architecture.js"></script>
+</body>
+</html>
